@@ -205,7 +205,7 @@ jobs:
           rm -f *.pdf
           PDF_SNAPSHOT_URL=http://localhost:8081/snapshot.html node pdf.js
           echo $PDF_SNAPSHOT_URL
-          echo "pdf_uri=${{ steps.config.outputs.pdf_uri }}"
+          # echo "pdf_uri=${{ steps.config.outputs.pdf_uri }}"
           # mv *.pdf ${{ steps.config.outputs.pdf_uri }}
 
 

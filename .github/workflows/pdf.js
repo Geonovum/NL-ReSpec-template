@@ -27,6 +27,9 @@ if (alternateFormats === undefined) {
       await page.goto(website_url, { waitUntil: "networkidle0" });
       await page.emulateMediaType("print");
       await page.addStyleTag({ content: ".sidelabel {position: absolute}" });
+      // remove href for anchors around img with class clickable 
+      // as the pdf would still respond to clicks
+      // regardless of @media print style pointer-events none
       await page.evaluate(() => {
         document.querySelectorAll('a[href].clickable').forEach((anchor) => {
           anchor.removeAttribute('href');
