@@ -209,6 +209,7 @@ jobs:
       - name: Prepare publication for validation PDF
         if: ${{ steps.config.outputs.pdf == 'true' }}
         run: |
+          PUBLICATION_DIR="$GITHUB_WORKSPACE/publication-validation"
           pdf_uri="${{ steps.config.outputs.pdf_uri }}"
           cp -R "${pdf_uri%/*}" "$PUBLICATION_DIR/"
 
