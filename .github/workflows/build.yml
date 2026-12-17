@@ -186,7 +186,7 @@ jobs:
 
       - name: Copy pdf.js if needed
         if: ${{ steps.config.outputs.pdf == 'true' }}
-        run: cp "$TOOLING_DIR/.github/workflows/pdf.js" .
+        run: cp "./.github/workflows/pdf.js" .
 
       - name: Generate PDF(s)
         if: ${{ steps.config.outputs.pdf == 'true' }}
