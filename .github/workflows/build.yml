@@ -14,41 +14,43 @@ jobs:
       # Hulpbestanden (normalizer, pdf.js, gedeelde controles) komen uit dezelfde
       # repository en commit als deze reusable workflow, zodat documentrepos ze niet
       # zelf hoeven te bevatten en workflow en hulpbestanden altijd bij elkaar passen.
-      - name: Determine tooling ref
-        id: tooling
-        shell: bash
-        env:
-          WORKFLOW_REF: ${{ job.workflow_ref }}
-          WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
-          WORKFLOW_SHA: ${{ job.workflow_sha }}
-        run: |
-          set -euo pipefail
+      # - name: Determine tooling ref
+      #   id: tooling
+      #   shell: bash
+      #   env:
+      #     WORKFLOW_REF: ${{ job.workflow_ref }}
+      #     WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+      #     WORKFLOW_SHA: ${{ job.workflow_sha }}
+      #   run: |
+      #     set -euo pipefail
 
-          TOOLING_REPOSITORY="${WORKFLOW_REPOSITORY:-${WORKFLOW_REF%%/.github/workflows/*}}"
-          TOOLING_REF="${WORKFLOW_SHA:-${WORKFLOW_REF##*@}}"
+      #     TOOLING_REPOSITORY="${WORKFLOW_REPOSITORY:-${WORKFLOW_REF%%/.github/workflows/*}}"
+      #     TOOLING_REF="${WORKFLOW_SHA:-${WORKFLOW_REF##*@}}"
 
-          if [[ -z "$TOOLING_REPOSITORY" || -z "$TOOLING_REF" ]]; then
-            echo "::error title=Workflow ref ontbreekt::Kan job.workflow_ref niet parsen: $WORKFLOW_REF"
-            exit 1
-          fi
+      #     if [[ -z "$TOOLING_REPOSITORY" || -z "$TOOLING_REF" ]]; then
+      #       echo "::error title=Workflow ref ontbreekt::Kan job.workflow_ref niet parsen: $WORKFLOW_REF"
+      #       exit 1
+      #     fi
 
-          echo "repository=$TOOLING_REPOSITORY" >> "$GITHUB_OUTPUT"
-          echo "ref=$TOOLING_REF" >> "$GITHUB_OUTPUT"
-          echo "TOOLING_DIR=$GITHUB_WORKSPACE/.nl-respec-tooling" >> "$GITHUB_ENV"
-          echo "Tooling repository: $TOOLING_REPOSITORY"
-          echo "Tooling ref: $TOOLING_REF"
+      #     echo "$WORKFLOW_REF / $WORKFLOW_REPOSITORY"
+          
+      #     echo "repository=$TOOLING_REPOSITORY" >> "$GITHUB_OUTPUT"
+      #     echo "ref=$TOOLING_REF" >> "$GITHUB_OUTPUT"
+      #     echo "TOOLING_DIR=$GITHUB_WORKSPACE/.nl-respec-tooling" >> "$GITHUB_ENV"
+      #     echo "Tooling repository: $TOOLING_REPOSITORY"
+      #     echo "Tooling ref: $TOOLING_REF"
 
-      - name: Checkout workflow tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: ${{ steps.tooling.outputs.repository }}
-          ref: ${{ steps.tooling.outputs.ref }}
-          path: .nl-respec-tooling
-          persist-credentials: false
-          # sparse-checkout: |
-          #   .github/actions
-          #   .github/mermaid-svg
-          #   .github/workflows
+      # - name: Checkout workflow tooling
+      #   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      #   with:
+      #     repository: ${{ steps.tooling.outputs.repository }}
+      #     ref: ${{ steps.tooling.outputs.ref }}
+      #     path: .nl-respec-tooling
+      #     persist-credentials: false
+      #     sparse-checkout: |
+      #       .github/actions
+      #       .github/mermaid-svg
+      #       .github/workflows
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -142,11 +144,11 @@ jobs:
       - name: Generate HTML snapshot
         run: npx --yes respec@37.3.2 --localhost --disable-sandbox --timeout 120 --src index.html --out snapshot.html
 
-      - name: Normaliseer mermaid-diagrammen in snapshot
-        run: |
-          set -euo pipefail
-          (cd "$TOOLING_DIR/.github/mermaid-svg" && npm ci --ignore-scripts --no-audit --no-fund)
-          node "$TOOLING_DIR/.github/workflows/normalize-mermaid-svg.mjs" snapshot.html
+      # - name: Normaliseer mermaid-diagrammen in snapshot
+      #   run: |
+      #     set -euo pipefail
+      #     (cd "$TOOLING_DIR/.github/mermaid-svg" && npm ci --ignore-scripts --no-audit --no-fund)
+      #     node "$TOOLING_DIR/.github/workflows/normalize-mermaid-svg.mjs" snapshot.html
 
       - name: Check localized header links
         run: |
@@ -177,7 +179,7 @@ jobs:
       # docs.geostandaarden.nl; zie .github/actions/.
       - name: Validate publication HTML
         id: publication-html
-        uses: ./.nl-respec-tooling/.github/actions/validate-html
+        uses: ./.github/actions/validate-html
         with:
           directory: publication-validation
           ignore: ${{ steps.config.outputs.pdf_uri }}
@@ -286,7 +288,7 @@ jobs:
       - name: Validate publication links
         id: publication-links
         if: ${{ !cancelled() }}
-        uses: ./.nl-respec-tooling/.github/actions/check-links
+        uses: ./.github/actions/check-links
         with:
           args: --exclude '^https?://docs\.geostandaarden\.nl' --exclude ${{ steps.config.outputs.pdf_uri }}
           files: "'./index.html'"
