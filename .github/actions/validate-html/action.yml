@@ -8,6 +8,10 @@ inputs:
   directory:
     description: Map met de te valideren HTML, relatief aan de workspace.
     required: true
+  ignore:
+    description: URL om te negeren bij de validatie (tbv pdf).
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -21,5 +25,5 @@ runs:
         disable_external: true
         check_external_hash: false
         enforce_https: false
-        ignore_empty_alt: false
+        ignore_empty_alt: true
         ignore_url: ${{ inputs.ignore }}

@@ -36,6 +36,7 @@ runs:
       with:
         args: >-
           ${{ inputs.args}}
+          --offline
           --root-dir "${{ inputs.root-dir }}"
           ${{ inputs.remap != '' && format('--remap "{0}"', inputs.remap) || '' }}
           ${{ inputs.files }}

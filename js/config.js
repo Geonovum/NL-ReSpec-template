@@ -11,7 +11,7 @@ let respecConfig = {
   //specStatus: "eo",               // Verouderde versie
   //specStatus: "tg",               // Teruggetrokken versie
 
-  //-- specType is verplicht bij alle andere dan BASIS
+  //-- specType is verplicht
   //specType: "NO",                 // Norm
   //specType: "ST",                 // Standaard
   //specType: "IM",                 // Informatie Model
