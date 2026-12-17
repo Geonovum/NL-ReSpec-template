@@ -45,10 +45,10 @@ jobs:
           ref: ${{ steps.tooling.outputs.ref }}
           path: .nl-respec-tooling
           persist-credentials: false
-          sparse-checkout: |
-            .github/actions
-            .github/mermaid-svg
-            .github/workflows
+          # sparse-checkout: |
+          #   .github/actions
+          #   .github/mermaid-svg
+          #   .github/workflows
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
