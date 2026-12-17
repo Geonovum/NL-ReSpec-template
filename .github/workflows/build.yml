@@ -347,9 +347,7 @@ jobs:
 
           #pdf in config path, not root
           if [[ "${{ steps.config.outputs.pdf }}" == "true" ]] then
-            if compgen ${{ steps.config.outputs.pdf_uri }} > /dev/null; then
-              git add ${{ steps.config.outputs.pdf_uri }}
-            fi
+            git add ${{ steps.config.outputs.pdf_uri }}
           fi
 
           git add snapshot.html
@@ -359,7 +357,11 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Snapshot gegenereerd"
+          if [[ "${{ steps.config.outputs.pdf }}" == "true" ]] then
+            git commit -m "Snapshot en pdf gegenereerd"
+          else
+            git commit -m "Snapshot gegenereerd"
+          fi
 
           TARGET_BRANCH="${{ steps.commit-target.outputs.target_branch }}"
           git push origin HEAD:"$TARGET_BRANCH"
