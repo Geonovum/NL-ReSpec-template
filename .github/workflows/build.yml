@@ -167,6 +167,11 @@ jobs:
           mkdir -p "$PUBLICATION_DIR"
           cp snapshot.html "$PUBLICATION_DIR/index.html"
 
+          if [[ "${{ steps.config.outputs.pdf }}" == 'true' ]]; then
+            pdf_uri="${{ steps.config.outputs.pdf_uri }}"
+            cp -R "${pdf_uri%/*}" "$PUBLICATION_DIR/"
+          fi
+
           for dir in data media js css; do
             if [[ -d "$dir" ]]; then
               cp -R "$dir" "$PUBLICATION_DIR/"
@@ -292,7 +297,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/check-links
         with:
-          args: --exclude '^https?://docs\.geostandaarden\.nl ${{ steps.config.outputs.pdf_uri }}'
+          args: --exclude '^https?://docs\.geostandaarden\.nl'
           files: "'./index.html'"
           root-dir: ${{ github.workspace }}/publication-validation
           working-directory: ${{ github.workspace }}/publication-validation
@@ -369,10 +374,10 @@ jobs:
           name: snapshot-items
           path: |
             snapshot.html
-            ${{ steps.config.outputs.pdf_uri }}
             media/**/*
             js/**/*
             data/**/*
+            ${{ steps.config.outputs.pdf_uri }}
 
       - name: Upload validation reports
         if: ${{ always() }}
