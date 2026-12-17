@@ -109,11 +109,14 @@ jobs:
       - name: Prepare directories
         run: |
           mkdir -p "$RUNNER_TEMP/nl-respec-validation"
-          if [[ "${{ steps.config.outputs.pdf }}" == 'true' ]]; then
-            pdf_uri="${{ steps.config.outputs.pdf_uri }}"
-            echo "${pdf_uri%/*}"
-            mkdir -p "${pdf_uri%/*}"
-          fi
+
+      - name: Prepare directories PDF
+        if: ${{ steps.config.outputs.pdf == 'true' }}
+        run: |
+          pdf_uri="${{ steps.config.outputs.pdf_uri }}"
+          # echo "${pdf_uri%/*}"
+          mkdir -p "${pdf_uri%/*}"
+
 
       - name: Blokkeer raw.githubusercontent.com-links in bronbestand
         shell: bash
@@ -193,11 +196,6 @@ jobs:
           mkdir -p "$PUBLICATION_DIR"
           cp snapshot.html "$PUBLICATION_DIR/index.html"
 
-          if [[ "${{ steps.config.outputs.pdf }}" == 'true' ]]; then
-            pdf_uri="${{ steps.config.outputs.pdf_uri }}"
-            cp -R "${pdf_uri%/*}" "$PUBLICATION_DIR/"
-          fi
-
           for dir in data media js css; do
             if [[ -d "$dir" ]]; then
               cp -R "$dir" "$PUBLICATION_DIR/"
@@ -208,6 +206,12 @@ jobs:
             \( -name '*.respec.html' -o -name '*.respec.catalog.xhtml' \) \
             -delete
 
+      - name: Prepare publication for validation PDF
+        if: ${{ steps.config.outputs.pdf == 'true' }}
+        run: |
+          pdf_uri="${{ steps.config.outputs.pdf_uri }}"
+          cp -R "${pdf_uri%/*}" "$PUBLICATION_DIR/"
+
       # Dezelfde controle (versie en opties) draait bij de PR-controle van
       # docs.geostandaarden.nl; zie .github/actions/.
       - name: Validate publication HTML
@@ -215,7 +219,7 @@ jobs:
         uses: ./.github/actions/validate-html
         with:
           directory: publication-validation
-          ignore: ${{ steps.config.outputs.pdf_uri }}
+          #todo ignore: ${{ steps.config.outputs.pdf_uri }}
 
       - name: Serve snapshot over HTTP
         run: |
@@ -296,11 +300,11 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/check-links
         with:
-          args: --exclude '^https?://docs\.geostandaarden\.nl'
           files: "'./index.html'"
           root-dir: ${{ github.workspace }}/publication-validation
           working-directory: ${{ github.workspace }}/publication-validation
           output: ${{ runner.temp }}/nl-respec-validation/link-check.txt
+          #todo args: --exclude '^https?://docs\.geostandaarden\.nl'
 
       - name: Summarize publication preflight
         if: ${{ always() }}
