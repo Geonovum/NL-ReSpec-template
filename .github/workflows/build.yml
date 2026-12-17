@@ -158,6 +158,32 @@ jobs:
             node scripts/check-localized-header-links.mjs snapshot.html
           fi
 
+      - name: Copy pdf.js if needed
+        if: ${{ steps.config.outputs.pdf == 'true' }}
+        run: cp "./.github/workflows/pdf.js" .
+
+      - name: Generate PDF(s)
+        if: ${{ steps.config.outputs.pdf == 'true' }}
+        run: |
+          cp ./js/config.js config.js
+          echo "module.exports = { respecConfig };" >> config.js
+          echo "var window = {respecMermaid:{createFigures:null}};" | cat - config.js > temp && mv temp config.js
+          npm install puppeteer
+          python3 -m http.server 8081 >/dev/null 2>&1 &
+          # wacht tot de lokale server draait
+          for i in {1..30}; do
+            if curl -sf http://localhost:8081/snapshot.html > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -sf http://localhost:8081/snapshot.html > /dev/null || (echo "Local HTTP server on 8081 not reachable"; exit 1)
+          rm -f *.pdf
+          PDF_SNAPSHOT_URL=http://localhost:8081/snapshot.html node pdf.js
+          echo $PDF_SNAPSHOT_URL
+          # echo "pdf_uri=${{ steps.config.outputs.pdf_uri }}"
+          # mv *.pdf ${{ steps.config.outputs.pdf_uri }}
+
       - name: Prepare publication for validation
         run: |
           set -euo pipefail
@@ -190,33 +216,6 @@ jobs:
         with:
           directory: publication-validation
           ignore: ${{ steps.config.outputs.pdf_uri }}
-
-      - name: Copy pdf.js if needed
-        if: ${{ steps.config.outputs.pdf == 'true' }}
-        run: cp "./.github/workflows/pdf.js" .
-
-      - name: Generate PDF(s)
-        if: ${{ steps.config.outputs.pdf == 'true' }}
-        run: |
-          cp ./js/config.js config.js
-          echo "module.exports = { respecConfig };" >> config.js
-          echo "var window = {respecMermaid:{createFigures:null}};" | cat - config.js > temp && mv temp config.js
-          npm install puppeteer
-          python3 -m http.server 8081 >/dev/null 2>&1 &
-          # wacht tot de lokale server draait
-          for i in {1..30}; do
-            if curl -sf http://localhost:8081/snapshot.html > /dev/null; then
-              break
-            fi
-            sleep 1
-          done
-          curl -sf http://localhost:8081/snapshot.html > /dev/null || (echo "Local HTTP server on 8081 not reachable"; exit 1)
-          rm -f *.pdf
-          PDF_SNAPSHOT_URL=http://localhost:8081/snapshot.html node pdf.js
-          echo $PDF_SNAPSHOT_URL
-          # echo "pdf_uri=${{ steps.config.outputs.pdf_uri }}"
-          # mv *.pdf ${{ steps.config.outputs.pdf_uri }}
-
 
       - name: Serve snapshot over HTTP
         run: |
