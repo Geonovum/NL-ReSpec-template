@@ -113,7 +113,7 @@ jobs:
       - name: Prepare directories PDF
         if: ${{ steps.config.outputs.pdf == 'true' }}
         run: |
-          pdf_uri="${{ steps.config.outputs.pdf_uri }}"
+          pdf_uri="/${{ steps.config.outputs.pdf_uri }}"
           path="${pdf_uri%/*}" && [[ "$pdf_uri" == "$path" ]] && path="/"
           if [["$path" != "/"]]; then
             mkdir -p "$path"
