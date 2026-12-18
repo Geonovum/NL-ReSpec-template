@@ -114,7 +114,7 @@ jobs:
         if: ${{ steps.config.outputs.pdf == 'true' }}
         run: |
           pdf_uri="${{ steps.config.outputs.pdf_uri }}"
-          pdf_path = "$(dirname $pdf_uri)"
+          pdf_path="$(dirname $pdf_uri)"
           if [[ "$pdf_path" != '.' ]]; then
             mkdir -p "$pdf_path"
           fi
