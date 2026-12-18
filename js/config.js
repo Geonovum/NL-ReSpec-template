@@ -88,7 +88,7 @@ let respecConfig = {
   alternateFormats: [
     {
       label: "pdf",
-      uri: "static/template.pdf",
+      uri: "template.pdf",
     },
   ],
 
