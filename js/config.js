@@ -1,4 +1,6 @@
-// keep for now as workflow depends on it
+// zie: https://geonovum.github.io/handleiding-tooling/ReSpec/ReSpec-publiceren/
+import { loadRespecWithConfiguration } from "https://tools.geostandaarden.nl/respec/config/geonovum-config.mjs";
+
 let respecConfig = {
   // TODO: title is verplicht! Neem hieronder de titel van het document op
   title: "Geonovum template voor ReSpec",
@@ -28,9 +30,9 @@ let respecConfig = {
   pubDomain: "3dbv",
 
   //-- license: voor de geldende gebruiksvoorwaarden. Default is cc-by.
-  //license: "cc-by-nd",            // bronvermelding, geen afgeleide werken (default)
+  //license: "cc-by-nd",            // bronvermelding, geen afgeleide werken
   //license: "cc0",                 // Public Domain Dedication
-  license: "cc-by",                 // Attribution, met bronvermelding
+  //license: "cc-by",                 // Attribution, met bronvermelding
 
   //-- TODO shortName is verplicht! (komt in de URL: kies logische afkorting)
   //-- Regel: shortName mag geen hoofdletters (wordt lowercase) en spaties bevatten.
@@ -39,11 +41,11 @@ let respecConfig = {
   //edDraftURI = De URI van de draft version. Deze wordt automatisch afgeleid van de github URI; maar kan hier overschreven worden. 
 	//edDraftURI: ["https://geonovum.github.io", "/", "shortName"],
 
-  //-- publishDate is verplicht. Als je werkversie gekozen hebt dan pakt Respec
+  //-- publishDate is verplicht. Als je werkversie gekozen hebt, dan pakt Respec
   //-- de pushdate maar de publishDate is nog steeds verplicht.
   publishDate: "2026-02-09",
   
-  //-- publishVersion is verplicht. Hij mag wel leeg zijn [], maar niet de lege string zijn "".
+  //-- publishVersion is verplicht, moet geldige datum bevatten, mag leeg zijn [].
   publishVersion: [],
  
   //-- Voor dit blok geldt: alleen als er eerdere versies zijn en altijd beide aan/uit! 
@@ -52,6 +54,11 @@ let respecConfig = {
 
   //-- Deze gebruiken we niet binnen Geonovum
   //prevVersion: "0.0.1",
+
+  //-- TODO: Vul evt. de github URL in.
+  // neem hier de URL van de github repository op waar het respec document in staat
+  // dit zorgt voor het 'Doe mee:' onderdeel in het voorblad van de publicatie.
+  github: "https://github.com/Geonovum/NL-ReSpec-template",
 
   //-- TODO: de namen van de Editor(s) / Redacteur(en)
   //-- vul in: per Editor: name:, company:, companyURL:
@@ -74,11 +81,6 @@ let respecConfig = {
         companyURL: "https://www.geonovum.nl",
       }
     ],
-
-  // TODO: Vul de github URL in.
-  // neem hier de URL van de github repository op waar het respec document in staat
-  // dit zorgt voor het 'Doe mee:' onderdeel in het voorblad van de publicatie.
-  github: "https://github.com/Geonovum/NL-ReSpec-template",
 
   // custom postprocessing
   // postProcess: [ ],
@@ -112,16 +114,5 @@ let respecConfig = {
   }
 };
 
-// temporary?
-function localizeGitHubHeaderLinks(_config, document) {
-  if (document.documentElement.lang !== "nl") {
-    return;
-  }
-
-  const issueLink = document.querySelector(
-    '.head dl a[href$="/issues/"], .head dl a[href$="/issues"]'
-  );
-  if (issueLink) {
-    issueLink.textContent = "Alle issues";
-  }
-}
+// 'callback' geonovum-config.mjs
+loadRespecWithConfiguration(respecConfig);
