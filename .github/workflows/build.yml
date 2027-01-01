@@ -59,7 +59,7 @@ jobs:
 
       - name: Bepaal branch voor terugschrijven
         id: commit-target
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' && github.ref_name == github.event.repository.default_branch }}
         shell: bash
         run: |
           set -euo pipefail
