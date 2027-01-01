@@ -1,17 +1,14 @@
 let respecConfig = {
-  useLogo: true,
-  useLabel: true,
-
-  // TODO: title is verplicht! Neem hieronder de titel van het document op
+  //-- TODO: title is verplicht! Neem hieronder de titel van het document op
   title: "Geonovum template voor ReSpec",
-  //-- specStatus is verplicht! (activeer 1 van de volgende)
+  //-- TODO: specStatus is verplicht! (activeer 1 van de volgende)
   specStatus: "wv",                 // Werkversie
   //specStatus: "cv",               // Consultatieversie
   //specStatus: "vv",               // Versie ter vaststelling
   //specStatus: "def",              // Vastgestelde versie
   //specStatus: "ld",               // Levend document
 
-  //-- specType is verplicht!
+  //-- TODO: specType is verplicht!
   //specType: "NO",                 // Norm
   //specType: "ST",                 // Standaard
   //specType: "IM",                 // Informatie Model
@@ -22,28 +19,27 @@ let respecConfig = {
   //specType: "AL",                 // Algemeen document
   //specType: "BP",                 // Best Practice
 
-  //-- pubDomain is verplicht! (komt in de URL)
+  //-- TODO: pubDomain is verplicht! (komt in de URL)
   //-- zie: https://geonovum.github.io/handleiding-tooling/ReSpec/#pubdomain
-  //-- TODO: vul pubDomain in
   pubDomain: "3dbv",
 
   //-- license: voor de geldende gebruiksvoorwaarden. Default is cc-by.
-  //license: "cc-by-nd",            // bronvermelding, geen afgeleide werken (default)
+  //license: "cc-by-nd",            // bronvermelding, geen afgeleide werken
   //license: "cc0",                 // Public Domain Dedication
-  license: "cc-by",                 // Attribution, met bronvermelding
+  //license: "cc-by",               // Attribution, met bronvermelding (default)
 
-  //-- TODO shortName is verplicht! (komt in de URL: kies logische afkorting)
-  //-- Regel: shortName mag geen hoofdletters bevatten.
+  //-- TODO: shortName is verplicht! (komt in de URL: kies logische afkorting)
+  //-- Regel: shortName mag geen hoofdletters (?) bevatten.
   shortName: "nl-respec-template",
   
   //edDraftURI = De URI van de draft version. Deze wordt automatisch afgeleid van de github URI; maar kan hier overschreven worden. 
 	//edDraftURI: ["https://geonovum.github.io", "/", "shortName"],
 
-  //-- publishDate is verplicht. Als je werkversie gekozen hebt  dan pakt Respec
+  //-- publishDate is verplicht. Als je werkversie gekozen hebt, dan pakt Respec
   //-- de pushdate maar de publishDate is nog steeds verplicht.
   publishDate: "2026-02-09",
   
-  //-- publishVersion is verplicht. Hij mag wel leeg zijn [], maar niet de lege string zijn "".
+  //-- publishVersion is verplicht, moet een datum bevatten, mag wel leeg zijn: [].
   publishVersion: [],
  
   //-- Voor dit blok geldt: alleen als er eerdere versies zijn en altijd beide aan/uit! 
@@ -52,6 +48,11 @@ let respecConfig = {
 
   //-- Deze gebruiken we niet binnen Geonovum
   //prevVersion: "0.0.1",
+
+  //-- TODO: Vul (evt.) de github URL in.
+  // Neem hier de URL van de github repository op waar het respec document in staat.
+  // Dit zorgt voor het 'Doe mee' onderdeel in het voorblad van de publicatie.
+  github: "https://github.com/Geonovum/NL-ReSpec-template",
 
   //-- TODO: de namen van de Editor(s) / Redacteur(en)
   //-- vul in: per Editor: name:, company:, companyURL:
@@ -74,11 +75,6 @@ let respecConfig = {
         companyURL: "https://www.geonovum.nl",
       }
     ],
-
-  // TODO: Vul de github URL in.
-  // neem hier de URL van de github repository op waar het respec document in staat
-  // dit zorgt voor het 'Doe mee:' onderdeel in het voorblad van de publicatie.
-  github: "https://github.com/Geonovum/NL-ReSpec-template",
 
   // Create PDF and link to file in header (optional):
   // TODO: Change the filename as preferred.
